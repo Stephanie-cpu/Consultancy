@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stephanie Egharevba | Inclusive Digital Consulting</title>
+  
+  <!-- Fonts: Merriweather for premium editorial headings, Lato for clean body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Merriweather:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet">
+
+  <style>
+    /* Custom Properties based on provided palette */
+    :root {
+      --pale-brown: #B9915F;
+      --floral-white: #FFFAF0;
+      --powder-blue: #AFD2FA;
+      --deep-blue: #192350;
+      
+      --bg-main: var(--floral-white);
+      --text-main: var(--deep-blue);
+      --focus-outline: var(--pale-brown);
+      --button-bg: var(--deep-blue);
+      --button-text: var(--floral-white);
+    }
+
+    /* Accessibility: Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      font-size: 1.125rem;
+      line-height: 1.6;
+      color: var(--text-main);
+      background-color: var(--bg-main);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Merriweather', serif;
+      line-height: 1.2;
+      color: var(--text-main);
+    }
+
+    /* Keyboard Focus Animations & Styling */
+    *:focus-visible {
+      outline: 4px solid var(--focus-outline);
+      outline-offset: 4px;
+      border-radius: 4px;
+      animation: focusPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes focusPop {
+      0% { outline-width: 0px; outline-offset: 0px; }
+      50% { outline-width: 6px; outline-offset: 6px; }
+      100% { outline-width: 4px; outline-offset: 4px; }
+    }
+
+    /* Subtle reading highlight for text when tabbed */
+    p:focus-visible, h1:focus-visible, h2:focus-visible, h3:focus-visible {
+      background-color: rgba(185, 145, 95, 0.1); /* Pale brown very light */
+      transform: translateX(8px);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      padding-left: 8px;
+      border-radius: 4px;
+    }
+
+    /* Lift effect for interactive elements */
+    .card:focus-visible, .button:focus-visible, .book-card:focus-visible, .stat-box:focus-visible {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(25, 35, 80, 0.15);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 0;
+      background: var(--button-bg);
+      color: var(--button-text);
+      padding: 1rem;
+      z-index: 1000;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .skip-link:focus {
+      top: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Premium Header */
+    header {
+      background-color: var(--bg-main);
+      border-bottom: 1px solid rgba(25, 35, 80, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+    }
+
+    .logo {
+      font-family: 'Merriweather', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text-main);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-list a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+
+    .nav-list a:hover, .nav-list a.active-link {
+      border-bottom-color: var(--pale-brown);
+    }
+
+    /* Buttons */
+    .button {
+      display: inline-block;
+      background-color: var(--button-bg);
+      color: var(--button-text);
+      padding: 1rem 2rem;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 0; /* Square edges for premium feel */
+      border: 2px solid var(--button-bg);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+      font-size: 1rem;
+    }
+
+    .button:hover {
+      background-color: transparent;
+      color: var(--deep-blue);
+    }
+
+    .button-outline {
+      background-color: transparent;
+      color: var(--deep-blue);
+      border: 2px solid var(--deep-blue);
+    }
+
+    .button-outline:hover {
+      background-color: var(--deep-blue);
+      color: var(--floral-white);
+    }
+
+    /* SPA Page Visibility - FIXED FOR BLANK SCREEN BUG */
+    .page-section {
+      display: none;
+    }
+    
+    .page-section.active {
+      display: block;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page-section.active {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    /* --- EDITORIAL HOME PAGE DESIGN --- */
+    
+    /* Dark Hero */
+    .hero-dark {
+      background-color: var(--deep-blue);
+      color: var(--floral-white);
+      padding: 8rem 0 6rem 0;
+    }
+
+    .hero-dark h1 {
+      color: var(--floral-white);
+      font-size: 3rem;
+      max-width: 900px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-dark p {
+      font-size: 1.25rem;
+      max-width: 700px;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+
+    /* Interactive "Pill" Section (Bain Style) */
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4rem;
+      align-items: center;
+      padding: 6rem 0;
+    }
+
+    .pill-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .pill {
+      background-color: transparent;
+      border: 1px solid rgba(25, 35, 80, 0.3);
+      color: var(--deep-blue);
+      padding: 0.5rem 1.25rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill:hover, .pill:focus-visible {
+      border-color: var(--pale-brown);
+      color: var(--pale-brown);
+      background-color: rgba(185, 145, 95, 0.05);
+    }
+
+    /* Editorial Feature Block */
+    .feature-block {
+      background-color: var(--floral-white);
+      padding-bottom: 6rem;
+    }
+
+    .feature-label {
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--pale-brown);
+      margin-bottom: 1rem;
+      display: block;
+      border-bottom: 1px solid rgba(25, 35, 80, 0.1);
+      padding-bottom: 0.5rem;
+    }
+
+    .feature-image-placeholder {
+      width: 100%;
+      height: 400px;
+      background: linear-gradient(135deg, var(--deep-blue), #2a3b80);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--floral-white);
+      font-family: 'Merriweather', serif;
+      font-size: 2rem;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .stat-box {
+      background-color: rgba(25, 35, 80, 0.05);
+      padding: 2rem 1.5rem;
+      border-top: 4px solid var(--deep-blue);
+    }
+
+    .stat-number {
+      font-family: 'Merriweather', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--deep-blue);
+      margin-bottom: 0.5rem;
+      display: block;
+      line-height: 1;
+    }
+
+    .stat-text {
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    /* --- OTHER PAGES --- */
+
+    .page-header {
+      margin-bottom: 3rem;
+      border-bottom: 2px solid var(--powder-blue);
+      padding-bottom: 1rem;
+    }
+
+    .page-header h2 {
+      font-size: 2.5rem;
+    }
+
+    /* About Section */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .about-image {
+      width: 100%;
+      height: auto;
+      max-width: 500px;
+      border: 1px solid rgba(25, 35, 80, 0.1);
+    }
+
+    .about-text p {
+      margin-bottom: 1.5rem;
+      font-size: 1.15rem;
+    }
+
+    /* Services Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .card {
+      background-color: var(--floral-white);
+      padding: 2.5rem;
+      border: 1px solid rgba(25, 35, 80, 0.15);
+      border-top: 4px solid var(--pale-brown);
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Books Section */
+    .book-card {
+      background-color: var(--powder-blue);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .book-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .book-card p {
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    /* Contact Form */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 1rem;
+      border: 1px solid var(--deep-blue);
+      font-family: inherit;
+      font-size: 1rem;
+      background-color: transparent;
+      margin-bottom: 1.5rem;
+    }
+
+    input:focus, textarea:focus {
+      outline: 3px solid var(--pale-brown);
+      outline-offset: 2px;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--deep-blue);
+      color: var(--floral-white);
+      padding: 3rem 0;
+      margin-top: auto;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    footer a {
+      color: var(--floral-white);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+      color: var(--pale-brown);
+    }
+
+    /* Responsive Adjustments */
+    @media (min-width: 768px) {
+      .hero-dark h1 { font-size: 4rem; }
+      .editorial-grid { grid-template-columns: 1fr 1fr; }
+      .about-layout { grid-template-columns: 1fr 1fr; align-items: start; }
+      .card-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-layout { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (min-width: 1024px) {
+      .card-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-content { flex-direction: row; justify-content: space-between; text-align: left; }
+      .header-inner { padding: 2rem 0; }
+    }
+
+    @media (max-width: 767px) {
+      .menu-toggle { display: block; }
+      .nav-list {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background-color: var(--floral-white);
+        padding: 1rem;
+        border-bottom: 1px solid var(--deep-blue);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      }
+      .nav-list.active { display: flex; }
+      .nav-list li { padding: 0.5rem 0; }
+      section { padding: 3rem 0; }
+      .hero-dark { padding: 4rem 0; }
+    }
+  </style>
+
+  <!-- Firebase SDKs for Backend integration -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Standard Backend Initialization Logic
+    const initBackend = async () => {
+      try {
+        let configString = typeof __firebase_config !== 'undefined' ? __firebase_config : '{}';
+        // Mock config for safe compilation if missing
+        if (configString === '{}') {
+            configString = JSON.stringify({ projectId: "demo-project" });
+        }
+        const firebaseConfig = JSON.parse(configString);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'stephanie-consulting-app';
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        window.db = db;
+        window.appId = appId;
+        window.auth = auth;
+        console.log("Backend connection established.");
+      } catch (error) {
+        console.error("Backend initialization skipped or failed:", error);
+      }
+    };
+
+    initBackend();
+
+    // Attach form handler securely
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('contact-form');
+        if(form) {
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = "Sending...";
+                submitBtn.disabled = true;
+
+                try {
+                    const formData = new FormData(form);
+                    const data = {
+                        name: formData.get('name'),
+                        email: formData.get('email'),
+                        message: formData.get('message'),
+                        timestamp: new Date().toISOString()
+                    };
+
+                    if (window.db && window.auth && window.auth.currentUser) {
+                        const userId = window.auth.currentUser.uid;
+                        const messagesRef = collection(window.db, 'artifacts', window.appId, 'users', userId, 'messages');
+                        await addDoc(messagesRef, data);
+                        
+                        // Accessible notification
+                        const status = document.getElementById('form-status');
+                        status.textContent = "Message sent successfully. I will be in touch soon.";
+                        status.style.color = "green";
+                        form.reset();
+                    } else {
+                        throw new Error("Database not connected.");
+                    }
+                } catch (error) {
+                    console.error("Error saving message:", error);
+                    const status = document.getElementById('form-status');
+                    status.textContent = "System unavailable. Please email directly at the address provided.";
+                    status.style.color = "red";
+                } finally {
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+    });
+  </script>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="logo" onclick="navigate('home'); return false;">Stephanie Egharevba</a>
+      
+      <nav aria-label="Main navigation">
+        <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" id="menu-button" aria-label="Toggle navigation menu">
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <ul class="nav-list" id="main-nav">
+          <li><a href="#" onclick="navigate('home'); return false;" class="active-link" data-target="home">Home</a></li>
+          <li><a href="#" onclick="navigate('about'); return false;" data-target="about">About</a></li>
+          <li><a href="#" onclick="navigate('services'); return false;" data-target="services">Services</a></li>
+          <li><a href="#" onclick="navigate('impact'); return false;" data-target="impact">Impact</a></li>
+          <li><a href="#" onclick="navigate('books'); return false;" data-target="books">Books</a></li>
+          <li><a href="#" onclick="navigate('book'); return false;" data-target="book">Book a Session</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    
+    <!-- HOME PAGE -->
+    <div id="home" class="page-section active">
+      
+      <!-- Editorial Dark Hero -->
+      <section class="hero-dark">
+        <div class="container">
+          <h1 tabindex="0">Making the digital world work for everyone.</h1>
+          <p tabindex="0">I help NGOs, foundations, and organizations build digital platforms that actually include people with disabilities. Because if your programs exclude people, you are leaving impact and talent on the table.</p>
+          <a href="#" onclick="navigate('book'); return false;" class="button">Discuss Your Platform</a>
+        </div>
+      </section>
+
+      <!-- Interactive Editorial Grid -->
+      <section class="container editorial-grid">
+        <div>
+          <h2 tabindex="0" style="font-size: 2.2rem; margin-bottom: 1rem;">We champion the bold to achieve structural inclusion.</h2>
+          <p tabindex="0" style="margin-bottom: 2rem;">Move beyond basic disability awareness. Let us look closely at the platforms you fund and use. Answer one question to see how we apply our thinking to your specific challenges.</p>
+          
+          <h3 tabindex="0" style="font-size: 1.1rem; color: var(--pale-brown); text-transform: uppercase; letter-spacing: 1px;">What are you building?</h3>
+          <div class="pill-container" role="group" aria-label="Select your platform type">
+            <button class="pill" onclick="startQuiz('Grant Portals')">Grant Portals</button>
+            <button class="pill" onclick="startQuiz('Alumni Networks')">Alumni Networks</button>
+            <button class="pill" onclick="startQuiz('E-Learning Platforms')">E-Learning Platforms</button>
+            <button class="pill" onclick="startQuiz('Internal Tools')">Internal Tools</button>
+            <button class="pill" onclick="startQuiz('Public Websites')">Public Websites</button>
+          </div>
+        </div>
+        <div>
+          <!-- Placeholder for a clean graphic or secondary portrait -->
+          <img src="https://placehold.co/600x500/FFFAF0/192350?text=Structural+Digital+Inclusion" alt="Abstract representation of structured, accessible digital wireframes." style="width: 100%; border: 1px solid rgba(25,35,80,0.1);">
+        </div>
+      </section>
+
+      <!-- Feature Block (Bain Style) -->
+      <section class="feature-block container">
+        <span class="feature-label" tabindex="0">Featured Perspective</span>
+        <div class="feature-image-placeholder" tabindex="0" aria-label="Dark blue abstract block representing solid strategy">
+          Strategic Focus
+        </div>
+        <h2 tabindex="0" style="font-size: 2.5rem; max-width: 800px;">Transforming program delivery with rigorous accessibility standards.</h2>
+        
+        <div class="stat-grid">
+          <div class="stat-box" tabindex="0">
+            <span class="stat-number">15%</span>
+            <span class="stat-text">Of Nigerians experience some form of disability. Are your products excluding them?</span>
+          </div>
+          <div class="stat-box" tabindex="0">
+            <span class="stat-number">2.1</span>
+            <span class="stat-text">The WCAG AA standard required to ensure your digital systems are legally and ethically compliant.</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- INTERACTIVE QUIZ PAGE -->
+    <div id="quiz" class="page-section container">
+      <section>
+        <div class="page-header">
+          <h2 tabindex="-1" id="quiz-main-heading" style="outline: none;">Let's refine your approach.</h2>
+        </div>
+        
+        <div class="contact-layout">
+          <div style="background-color: var(--floral-white); border: 1px solid rgba(25,35,80,0.1); border-top: 4px solid var(--deep-blue); padding: 3rem; grid-column: 1 / -1; max-width: 800px; margin: 0 auto; width: 100%;">
+            <p tabindex="0" id="quiz-progress" style="font-weight: 700; color: var(--pale-brown); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem;">Question 1 of 5</p>
+            
+            <!-- tabindex="-1" allows programmatic focus without messing up normal tab flow -->
+            <h3 tabindex="-1" id="quiz-question" style="font-size: 1.8rem; margin-bottom: 2rem; outline: none;">Question text goes here?</h3>
+            
+            <div id="quiz-options" class="pill-container" role="group" aria-label="Select an answer to proceed" style="gap: 1rem; flex-direction: column; align-items: flex-start;">
+              <!-- Options will be injected here via JavaScript -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page-section container">
+      <section>
+        <div class="page-header">
+          <h2 tabindex="0">About Stephanie Egharevba</h2>
+        </div>
+        <div class="about-layout">
+          <div>
+            <img src="https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/157694.jpg" alt="Portrait of Stephanie Egharevba smiling, wearing a light blue textured jacket with silver buttons." class="about-image" tabindex="0" onerror="this.src='https://placehold.co/500x600/192350/FFFAF0?text=Stephanie+Egharevba'">
+          </div>
+          <div class="about-text">
+            <p tabindex="0">Hello, I am Stephanie Egharevba, an accessibility specialist focused on making sure digital programs are inclusive by design. I work with organizations to move beyond basic disability awareness and focus on structural digital inclusion.</p>
+            <p tabindex="0">We look closely at the platforms you fund and use. Whether it is an alumni network portal or a grant application system, we ensure it meets strict WCAG 2.1 AA standards.</p>
+            <p tabindex="0">Inaccessible systems waste money and exclude the very people you want to help. My mission is to bridge that gap through practical, actionable strategy.</p>
+            <p tabindex="0">Drawing on lessons from my work with the Mastercard Foundation, active alumni communities, and large-scale events, I deliver strategies that treat accessibility as a non-negotiable part of impact.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SERVICES PAGE -->
+    <div id="services" class="page-section container">
+      <section>
+        <div class="page-header">
+          <h2 tabindex="0">Areas of Expertise</h2>
+          <p tabindex="0" style="font-size: 1.25rem; max-width: 700px; margin-top: 1rem;">If you fund programs or run digital platforms, here is how we ensure accessibility is built into your foundation.</p>
+        </div>
+        
+        <div class="card-grid">
+          <div class="card" tabindex="0">
+            <h3>Program Accessibility Audits</h3>
+            <p>Rigorous evaluation of the digital platforms used in your funded programs to ensure they work for all participants, regardless of ability.</p>
+          </div>
+          
+          <div class="card" tabindex="0">
+            <h3>Inclusive Design Strategy</h3>
+            <p>Integrating accessibility into your systems from day one. Avoid spending future budgets on fixing broken, exclusive code.</p>
+          </div>
+          
+          <div class="card" tabindex="0">
+            <h3>Team Training Workshops</h3>
+            <p>Equipping your internal staff, developers, and grantees with practical skills to create and maintain accessible digital environments.</p>
+          </div>
+          
+          <div class="card" tabindex="0">
+            <h3>Remediation Support</h3>
+            <p>Direct guidance to fix existing platforms so they meet standard compliance requirements like WCAG 2.1 AA and Section 508.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- IMPACT (TESTIMONIALS) PAGE -->
+    <div id="impact" class="page-section container">
+      <section>
+        <div class="page-header">
+          <h2 tabindex="0">Client Impact</h2>
+        </div>
+        <div class="card-grid">
+          <div class="card" tabindex="0" style="border-top-color: var(--deep-blue);">
+            <p style="font-style: italic; margin-bottom: 1.5rem; font-size: 1.1rem;">"Working with Stephanie transformed our application process. We finally have a system where talented candidates with disabilities can apply without hitting a digital wall."</p>
+            <p style="font-weight: 700; font-family: 'Merriweather', serif;">Jane Doe</p>
+            <p style="font-size: 0.9rem;">Director of Programs, Global Foundation</p>
+          </div>
+
+          <div class="card" tabindex="0" style="border-top-color: var(--deep-blue);">
+            <p style="font-style: italic; margin-bottom: 1.5rem; font-size: 1.1rem;">"We realized our alumni portal was locking out a key demographic. Stephanie gave us a clear roadmap to fix it, focusing on practical solutions over vague theory."</p>
+            <p style="font-weight: 700; font-family: 'Merriweather', serif;">John Smith</p>
+            <p style="font-size: 0.9rem;">Community Manager, Education NGO</p>
+          </div>
+
+          <div class="card" tabindex="0" style="border-top-color: var(--deep-blue);">
+            <p style="font-style: italic; margin-bottom: 1.5rem; font-size: 1.1rem;">"Clear, confident advice that helped us understand that accessibility is a direct investment in our core mission, not just a compliance checklist."</p>
+            <p style="font-weight: 700; font-family: 'Merriweather', serif;">Sarah Lee</p>
+            <p style="font-size: 0.9rem;">Head of Digital, Tech for Good</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- BOOKS PAGE -->
+    <div id="books" class="page-section container">
+      <section>
+        <div class="page-header">
+          <h2 tabindex="0">Publications</h2>
+          <p tabindex="0" style="font-size: 1.25rem; margin-top: 1rem;">Practical guides and resources to help you implement digital inclusion immediately.</p>
+        </div>
+        
+        <div class="card-grid">
+          <div class="book-card" tabindex="0">
+            <h3>Accessibility Made Easy</h3>
+            <p>A foundational guide to understanding and implementing core accessibility concepts in your daily digital work.</p>
+            <a href="https://selar.com/accessibilitymadeeasy" target="_blank" rel="noopener noreferrer" class="button button-outline" style="width: 100%;">Buy on Selar</a>
+          </div>
+
+          <div class="book-card" tabindex="0">
+            <h3>Are Your Products Excluding 15% of Nigerians?</h3>
+            <p>An in-depth look at the local impact of digital exclusion and how businesses can design for the full market.</p>
+            <a href="https://selar.com/4bqls9k68c" target="_blank" rel="noopener noreferrer" class="button button-outline" style="width: 100%;">Buy on Selar</a>
+          </div>
+
+          <div class="book-card" tabindex="0">
+            <h3>Code for Everybody</h3>
+            <p>Technical strategies for developers aiming to write clean, semantic, and universally accessible code.</p>
+            <a href="https://selar.com/codeforeverybody" target="_blank" rel="noopener noreferrer" class="button button-outline" style="width: 100%;">Buy on Selar</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- BOOK A SESSION / CONTACT PAGE -->
+    <div id="book" class="page-section container">
+      <section>
+        <div class="page-header">
+          <h2 tabindex="0">Start the Conversation</h2>
+        </div>
+        
+        <div class="contact-layout">
+          <div>
+            <h3 tabindex="0" style="font-size: 1.8rem; margin-bottom: 1rem;">Book a Consultation</h3>
+            <p tabindex="0" style="margin-bottom: 2rem; font-size: 1.1rem;">Let us discuss your platform's accessibility needs. Book a session to review your current systems and explore practical remediation strategies.</p>
+            <a href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer" class="button">Schedule your call</a>
+            
+            <div style="margin-top: 4rem;">
+              <h3 tabindex="0" style="font-size: 1.5rem; margin-bottom: 1rem;">Direct Contact</h3>
+              <p tabindex="0" style="margin-bottom: 0.5rem;"><a href="mailto:hello@example.com" style="color: var(--deep-blue); font-weight: 700;">hello@example.com</a></p>
+              <p tabindex="0"><a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener noreferrer" style="color: var(--deep-blue); font-weight: 700;">Connect on LinkedIn</a></p>
+            </div>
+          </div>
+
+          <div style="background-color: var(--floral-white); border: 1px solid rgba(25,35,80,0.1); border-top: 4px solid var(--deep-blue); padding: 3rem;">
+            <h3 tabindex="0" style="font-size: 1.5rem; margin-bottom: 1.5rem;">Send a Message</h3>
+            
+            <form id="contact-form">
+              <div>
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" required aria-required="true">
+              </div>
+              
+              <div>
+                <label for="email">Work Email</label>
+                <input type="email" id="email" name="email" required aria-required="true">
+              </div>
+              
+              <div>
+                <label for="message">How can we help?</label>
+                <textarea id="message" name="message" rows="4" required aria-required="true"></textarea>
+              </div>
+              
+              <button type="submit" class="button" style="width: 100%;">Submit Inquiry</button>
+              <p id="form-status" style="margin-top: 1rem; font-weight: 700;" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <p>&copy; <span id="year"></span> Stephanie Egharevba. All rights reserved.</p>
+      <div>
+        <a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener noreferrer" aria-label="Visit my LinkedIn profile">LinkedIn</a>
+        &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+        <a href="#main-content">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile Menu Toggle
+    const menuButton = document.getElementById('menu-button');
+    const mainNav = document.getElementById('main-nav');
+    
+    function toggleMenu() {
+      const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', !isExpanded);
+      mainNav.classList.toggle('active');
+    }
+
+    menuButton.addEventListener('click', toggleMenu);
+
+    // SPA Navigation Logic
+    function navigate(pageId) {
+      // Update active nav link
+      document.querySelectorAll('.nav-list a').forEach(link => {
+        link.classList.remove('active-link');
+        if(link.getAttribute('data-target') === pageId) {
+          link.classList.add('active-link');
+        }
+      });
+
+      // Hide all sections, show target
+      document.querySelectorAll('.page-section').forEach(section => {
+        section.classList.remove('active');
+      });
+      document.getElementById(pageId).classList.add('active');
+
+      // Close mobile menu if open
+      if (mainNav.classList.contains('active')) {
+        toggleMenu();
+      }
+
+      // Smooth scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Interactive Diagnostic Quiz Logic
+    const quizData = [
+      {
+        question: "What is your primary goal for this platform?",
+        options: ["Ensure strict legal and ethical compliance", "Reach a wider, more diverse audience", "Improve general UX for all users", "Fulfill an internal funding mandate"]
+      },
+      {
+        question: "Have you conducted an accessibility audit on this platform before?",
+        options: ["Yes, recently", "Yes, but it is outdated", "No, never", "I am not sure"]
+      },
+      {
+        question: "Which accessibility standard are you aiming for?",
+        options: ["WCAG 2.1 AA (Recommended standard)", "WCAG 2.2 AA", "Section 508", "I need guidance on this"]
+      },
+      {
+        question: "How is your platform currently managed or built?",
+        options: ["We have an in-house development team", "We use an external tech agency", "It is off-the-shelf software", "Other / Not sure"]
+      },
+      {
+        question: "What is your timeline for taking action?",
+        options: ["Immediately", "In the next 1-3 months", "In 3-6 months", "Just researching right now"]
+      }
+    ];
+
+    let currentQuestionIndex = 0;
+    let selectedPlatform = "";
+
+    function startQuiz(platform) {
+      selectedPlatform = platform;
+      currentQuestionIndex = 0;
+      navigate('quiz');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const progressEl = document.getElementById('quiz-progress');
+      const questionEl = document.getElementById('quiz-question');
+      const optionsEl = document.getElementById('quiz-options');
+
+      // Check if quiz is complete
+      if (currentQuestionIndex >= quizData.length) {
+        progressEl.textContent = "Diagnostic Complete";
+        questionEl.textContent = `A strategic accessibility review of your ${selectedPlatform} is the best next step to ensure you aren't leaving impact on the table.`;
+        optionsEl.innerHTML = `<button class="button" onclick="navigate('book')">Book Your Strategy Session</button>`;
+        
+        // Accessibility: Move focus to the updated text so screen readers announce it
+        questionEl.focus();
+        return;
+      }
+
+      // Load current question
+      const currentQ = quizData[currentQuestionIndex];
+      progressEl.textContent = `Question ${currentQuestionIndex + 1} of ${quizData.length}`;
+      questionEl.textContent = currentQ.question;
+      
+      optionsEl.innerHTML = '';
+      currentQ.options.forEach((opt, index) => {
+        const btn = document.createElement('button');
+        // Re-use the pill styling, but make them look slightly more like block options for readability
+        btn.className = 'pill'; 
+        btn.style.fontSize = '1rem';
+        btn.style.padding = '0.75rem 1.5rem';
+        btn.style.textAlign = 'left';
+        btn.textContent = opt;
+        btn.onclick = () => {
+          currentQuestionIndex++;
+          renderQuestion();
+        };
+        optionsEl.appendChild(btn);
+      });
+
+      // Accessibility: Move focus to the question heading so screen readers read the new question automatically
+      questionEl.focus();
+    }
+  </script>
+</body>
+</html>
